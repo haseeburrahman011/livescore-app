@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-page: #F7F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-header: #FFFFFF;
+  --text-primary: #1A1A18;
+  --text-muted: #6B6A66;
+  --border-color: #E4E3DE;
+  --live-color: #A32D2D;
+  --live-bg: #FAECE7;
+  --accent-blue: #0C447C;
+  --accent-blue-bg: #E6F1FB;
+  --accent-red: #712B13;
+  --accent-red-bg: #FAECE7;
+  --active-pill-bg: #0C447C;
+  --active-pill-text: #B5D4F4;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --skeleton-bg: #ECEBE7;
+}
+
+.dark {
+  --bg-page: #111312;
+  --bg-surface: #1E211F;
+  --bg-header: #1A1D1B;
+  --text-primary: #F1F1EE;
+  --text-muted: #9A9A96;
+  --border-color: #2C2F2D;
+  --live-color: #E24B4A;
+  --live-bg: #3A1F1D;
+  --accent-blue: #378ADD;
+  --accent-blue-bg: #0C447C;
+  --accent-red: #F0997B;
+  --accent-red-bg: #712B13;
+  --active-pill-bg: #0C447C;
+  --active-pill-text: #B5D4F4;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --skeleton-bg: #252825;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 var(--live-color); }
+  70% { box-shadow: 0 0 0 5px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes skeleton-shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition: background 0.2s, color 0.2s;
+}
